@@ -1,0 +1,13 @@
+<resources>
+    <!-- Identité visuelle propre : fond anthracite profond + accent "turbo cyan/violet",
+         pensée pour se démarquer des bleus/rouges génériques des boosters classiques. -->
+    <color name="tgb_background">#0E0F14</color>
+    <color name="tgb_surface">#1B1D26</color>
+    <color name="tgb_primary">#00E5A8</color>
+    <color name="tgb_primary_variant">#00B386</color>
+    <color name="tgb_secondary">#7C4DFF</color>
+    <color name="tgb_on_background">#F2F3F7</color>
+    <color name="tgb_on_primary">#001B13</color>
+    <color name="tgb_warning">#FFB020</color>
+    <color name="tgb_danger">#FF4D6D</color>
+</resources>

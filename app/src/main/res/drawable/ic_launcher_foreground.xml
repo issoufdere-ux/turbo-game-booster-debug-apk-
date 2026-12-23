@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Éclair stylisé "T" (Turbo) — forme originale, pas d'asset repris d'une autre app -->
+    <path
+        android:fillColor="#00E5A8"
+        android:pathData="M58,20 L36,58 L50,58 L46,88 L76,50 L60,50 Z" />
+
+    <path
+        android:fillColor="#7C4DFF"
+        android:fillAlpha="0.85"
+        android:pathData="M58,20 L36,58 L50,58 L48,73 L72,44 L60,44 Z" />
+</vector>

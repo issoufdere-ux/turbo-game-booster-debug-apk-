@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Turbo Game Booster</string>
+    <string name="accessibility_service_description">Permet à Turbo Game Booster de convertir les touches d\'un clavier physique en appuis tactiles simulés (Key Mapping), uniquement dans les jeux que vous configurez. Ne lit aucun contenu d\'écran et n\'accède à aucune donnée personnelle.</string>
+</resources>
