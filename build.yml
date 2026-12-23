@@ -1,0 +1,51 @@
+name: Build Turbo Game Booster APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      # Si tu as envoyé le fichier .zip tel quel sur GitHub, on le décompresse.
+      - name: Décompresser le zip (s'il y en a un)
+        run: |
+          for z in *.zip; do
+            [ -e "$z" ] || continue
+            unzip -q -o "$z"
+          done
+
+      - name: Localiser le projet Android
+        id: proj
+        run: |
+          f=$(find . -name settings.gradle.kts -not -path './.git/*' | head -1)
+          if [ -z "$f" ]; then
+            echo "Projet introuvable (settings.gradle.kts manquant)"; exit 1
+          fi
+          echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+
+      - name: Installer Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Installer Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compiler l'APK
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Publier l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: turbo-game-booster-apk
+          path: ${{ steps.proj.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
